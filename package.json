@@ -1,0 +1,13 @@
+{
+  "name": "readtrack-offline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An offline Arabic and English reading journal",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test core.test.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

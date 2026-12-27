@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An offline reading journal in Arabic and English.">
+  <title>ReadTrack Offline</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="core.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">R</span><div><strong>ReadTrack</strong><small id="tagline"></small></div></div>
+    <button id="language" type="button">English</button>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow" id="eyebrow"></p>
+      <h1 id="heading"></h1>
+      <p id="description"></p>
+    </section>
+    <section class="stats" aria-label="Reading statistics" id="stats"></section>
+    <section class="panel">
+      <h2 id="formHeading"></h2>
+      <form id="bookForm">
+        <div class="fields">
+          <label><span id="titleLabel"></span><input id="title" required maxlength="160" autocomplete="off"></label>
+          <label><span id="authorLabel"></span><input id="author" maxlength="120" autocomplete="off"></label>
+          <label><span id="pagesLabel"></span><input id="pages" type="number" min="1" max="100000" required></label>
+          <label><span id="readLabel"></span><input id="read" type="number" min="0" max="100000" value="0" required></label>
+        </div>
+        <div class="actions"><button class="primary" id="save" type="submit"></button><button id="cancel" type="button" hidden></button></div>
+      </form>
+    </section>
+    <section class="panel">
+      <div class="section-head"><h2 id="libraryHeading"></h2><select id="filter" aria-label="Filter books"></select></div>
+      <div id="books" class="books"></div>
+    </section>
+    <section class="panel backup">
+      <h2 id="backupHeading"></h2>
+      <p id="backupText"></p>
+      <div class="actions">
+        <button id="export" type="button"></button>
+        <button id="import" type="button"></button>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </section>
+    <p id="notice" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
